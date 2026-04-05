@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forecast Forge</title>
+  <meta name="description" content="Quantitative research and tooling for prediction markets." />
+  <style>
+    :root {
+      --bg: #0a0f1a;
+      --panel: rgba(255,255,255,0.04);
+      --text: #eef2ff;
+      --muted: #9aa4bf;
+      --line: rgba(255,255,255,0.12);
+      --accent: #78a6ff;
+      --accent2: #8ef0d1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(120,166,255,0.16), transparent 28%),
+        radial-gradient(circle at 80% 20%, rgba(142,240,209,0.12), transparent 22%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 72px;
+    }
+    .brand {
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .badge {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .hero-copy, .card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 32px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(44px, 7vw, 82px);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+    }
+    .sub {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+    .pillrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #d8e0f8;
+      font-size: 13px;
+      text-decoration: none;
+      transition: border-color 120ms ease, transform 120ms ease, background 120ms ease;
+    }
+    .pill:hover {
+      border-color: rgba(120,166,255,0.45);
+      background: rgba(120,166,255,0.08);
+      transform: translateY(-1px);
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #07111f;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .metric {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      color: #dfe7ff;
+    }
+    .metric:last-child { border-bottom: 0; }
+    .metric span:last-child { color: var(--accent2); }
+    .section {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .mini {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      background: rgba(255,255,255,0.025);
+    }
+    .mini h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: #f3f6ff;
+    }
+    .mini p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .footer {
+      margin-top: 52px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 900px) {
+      .hero, .section { grid-template-columns: 1fr; }
+      .nav { margin-bottom: 36px; }
+      .hero-copy, .card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">Forecast Forge</div>
+      <div class="badge">Pre-launch</div>
+    </div>
+
+    <div class="hero">
+      <section class="hero-copy">
+        <h1>Quantitative tooling for prediction markets.</h1>
+        <p class="sub">
+          Forecast Forge is building research infrastructure for systematic trading in prediction markets — combining trade rationale, model-driven analysis, and backtesting into a single workflow.
+        </p>
+        <div class="pillrow">
+          <a class="pill" href="#signals">Signals</a>
+          <a class="pill" href="#theses">Trade theses</a>
+          <a class="pill" href="#backtesting">Backtesting</a>
+          <a class="pill" href="#research">Market research</a>
+        </div>
+        <a class="cta" href="mailto:hello@forecastforge.cc">Contact us</a>
+      </section>
+
+      <aside class="card">
+        <h2>Current focus</h2>
+        <div class="metric"><span>Systematic trade discovery</span><span>Active</span></div>
+        <div class="metric"><span>Rationale and thesis tracking</span><span>Active</span></div>
+        <div class="metric"><span>Historical simulation pipeline</span><span>In progress</span></div>
+        <div class="metric"><span>Follower-facing analytics</span><span>Planned</span></div>
+      </aside>
+    </div>
+
+    <div class="section">
+      <div class="mini" id="research">
+        <h3>What we believe</h3>
+        <p>Prediction markets are one of the cleanest environments for applied probabilistic reasoning, but the tooling layer is still early.</p>
+      </div>
+      <div class="mini" id="signals">
+        <h3>Signals</h3>
+        <p>We are building internal workflows for surfacing model-backed market opportunities with clear assumptions, confidence ranges, and execution context.</p>
+      </div>
+      <div class="mini" id="theses">
+        <h3>Trade theses</h3>
+        <p>Every position should have an explicit rationale. Forecast Forge tracks the thesis behind each trade so outcomes can be reviewed, compared, and improved.</p>
+      </div>
+      <div class="mini" id="backtesting">
+        <h3>Backtesting</h3>
+        <p>We are building a historical simulation layer for evaluating strategies, stress-testing assumptions, and measuring performance over time.</p>
+      </div>
+      <div class="mini">
+        <h3>What we’re building</h3>
+        <p>A lean stack for generating, evaluating, and explaining prediction market trades with reproducible quantitative workflows.</p>
+      </div>
+      <div class="mini">
+        <h3>Status</h3>
+        <p>Forecast Forge is currently in early development. A public product is coming soon.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Forecast Forge © 2026</span>
+      <span>Research-first prediction market infrastructure</span>
+    </div>
+  </div>
+</body>
+</html>
